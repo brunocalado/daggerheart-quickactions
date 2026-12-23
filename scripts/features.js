@@ -554,6 +554,9 @@ async function rollReaction(actor, difficulty, rolls) {
     // initialize() turns it on whenever there is no click event.
     context.dialog.configure = false;
     const roll = await actor.rollClass.buildConfigure(context);
+    // The system builds the formula, with its bonuses and advantage, only while its roll dialog
+    // renders. This roll skips the dialog, so it has to be asked for.
+    roll.constructFormula(context);
     await roll.evaluate();
     rolls.push(roll);
     return { total: roll.total, critical: roll.isCritical, success: roll.isCritical || roll.total >= difficulty };
