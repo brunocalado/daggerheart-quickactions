@@ -6,6 +6,7 @@
 - [Fixed] Adversaries add their bonuses and advantage to Chain Lightning's reaction rolls again. This broke with Daggerheart 2.14.
 - [Fixed] Chain Lightning's damage counts the caster's changes to damage thresholds and the target's damage multiplier. With Apply Damage off, the reported Hit Points also count the target's severity reduction and immunity.
 - [Added] The adversary tooltip lists evolution features on their own and dims the features an evolution keeps out of play.
+- [Added] The adversary tooltip shows the pools shared by adversaries with the same tag, while a feature in the scene uses them.
 
 # 0.8.1
 

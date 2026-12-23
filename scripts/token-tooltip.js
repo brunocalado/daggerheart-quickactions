@@ -205,6 +205,15 @@ function _buildAdversaryData(token) {
         (byForm[item.system.featureForm] ?? actions).push({ name: item.name, inactive: item.system.inactive });
     }
 
+    // A tag's pool is in play only while some adversary of the scene has a feature that uses it, the
+    // same rule the system's adversary sheet follows.
+    const usedPools = new Set(token.document.parent.tokens
+        .filter(t => t.actor?.type === "adversary")
+        .flatMap(t => t.actor.system.featurePools.map(p => p.tag)));
+    const pools = Object.entries(sys.tags)
+        .filter(([key]) => usedPools.has(key))
+        .map(([, { label, pool }]) => ({ label, pool }));
+
     return {
         isAdversary: true,
         name:        _truncName(actor.name),
@@ -224,10 +233,12 @@ function _buildAdversaryData(token) {
         reactions,
         passives,
         evolutions,
+        pools,
         hasActions:    actions.length > 0,
         hasReactions:  reactions.length > 0,
         hasPassives:   passives.length > 0,
-        hasEvolutions: evolutions.length > 0
+        hasEvolutions: evolutions.length > 0,
+        hasPools:      pools.length > 0
     };
 }
 

@@ -50,7 +50,7 @@ For a GM who only wants to roll Fear without opening the full Downtime UI, there
 - Help an Ally spends 1 Hope from the selected token, if it has one, and rolls the Help Die (1d6) to chat.
 - Scar Check rolls 1d12 against the actor's Level to decide whether they stay safe or take a Scar.
 - Spotlight Token hands the active combat turn to the selected token. It needs an active combat.
-- Hovering over a token shows a quick summary of its stats: HP, Stress and more. Adversaries get their own version, listing damage thresholds and every Action, Reaction and Passive they have. The GM turns the tooltip on or off for the world, and each user picks its size.
+- Hovering over a token shows a quick summary of its stats: HP, Stress and more. Adversaries get their own version, listing damage thresholds, every Action, Reaction, Passive and Evolution feature they have, and the pools they share with other adversaries in the scene. The GM turns the tooltip on or off for the world, and each user picks its size.
 - A row of Hope diamonds sits just above every character token, filled for the Hope currently held and empty for the rest. It follows each token's own **Display Bars** setting, so it appears and disappears together with the native Hit Points and Stress bars. Scars are shown rather than hidden: instead of shortening the row, the slots a Scar locked are faded out, and healing the Scar brings them back. It can be turned off in the settings.
 
 <p align="center"><img width="600" src="docs/character-token-tooltips-hope-bar.webp" alt="Character tooltip and Hope bar"></p>
