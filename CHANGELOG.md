@@ -1,4 +1,4 @@
-# Unreleased
+# 0.9.0
 
 - [Breaking][Changed] Requires Daggerheart 2.14.1 or later. Update the system before updating the module.
 - [Fixed] A rest in the Downtime window refills features whose maximum is a formula, such as Sparing Touch and Inspirational Words, instead of emptying them.
