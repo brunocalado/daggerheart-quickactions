@@ -14,6 +14,8 @@
 - [Fixed] With Daggerheart: Unidentified Items, the chat card of a custom table or of Loot & Consumables shows a masked item under its mask, also when the GM rolls. It gave away the real name and image.
 - [Added] The adversary tooltip shows the pools shared by adversaries with the same tag, while a feature in the scene uses them.
 - [Changed] The recommended version of Light Sources is 0.10.5 or later. The item and actor types that give light come from its own Daggerheart settings, so this module no longer fills them in when the GM clears them.
+- [Fixed] The address this module gives for Light Sources leads to its latest release. The old one led to version 0.3.0.
+- [Fixed] The description of the Token Hover Tooltip setting says that it also covers companions and adversaries.
 
 # 0.8.1
 

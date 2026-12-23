@@ -32,7 +32,7 @@
         "id": "light-sources",
         "type": "module",
         "title": "Light Sources",
-        "manifest": "https://raw.githubusercontent.com/brunocalado/light-sources/refs/heads/main/module.json",
+        "manifest": "https://github.com/brunocalado/light-sources/releases/latest/download/module.json",
         "compatibility": {
           "minimum": "0.10.5"
         }

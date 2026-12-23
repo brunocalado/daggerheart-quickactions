@@ -126,8 +126,8 @@ export const MENU_COLLAPSED_SECTIONS = "menuCollapsedSections";
 export const MENU_ENHANCEMENTS_ENABLED = "menuEnhancementsEnabled";
 
 /**
- * World setting key holding the on/off switch for the stat tooltip shown when hovering character
- * tokens.
+ * World setting key holding the on/off switch for the stat tooltip shown when hovering character,
+ * companion and adversary tokens.
  * @type {string}
  */
 export const TOKEN_TOOLTIP_ENABLED = "tokenTooltip";

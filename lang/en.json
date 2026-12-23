@@ -53,7 +53,7 @@
       },
       "tokenTooltip": {
         "name": "Token Hover Tooltip",
-        "hint": "Show a stat summary tooltip when hovering over character tokens on the canvas."
+        "hint": "Show a stat summary tooltip when hovering over character, companion and adversary tokens on the canvas. Players see it on an adversary only when the token's disposition is Friendly."
       },
       "tokenTooltipSize": {
         "name": "Token Tooltip Size",
@@ -182,7 +182,7 @@
       "menuLabel": "Menu Enhancements",
       "menuHint": "Turns off everything this module changes in the system's own sidebar menu: the purple skull tab icon, the search bar, the alphabetical section ordering, the collapsible sections and the two-column button grid. The module's own <strong>Quick Actions</strong> section stays in the menu either way — only its layout falls back to the system default.",
       "tokensLegend": "Tokens",
-      "tooltipHint": "Shows a stat summary tooltip when hovering over character tokens on the canvas. Each player picks its size with <strong>Token Tooltip Size</strong> in the module settings list.",
+      "tooltipHint": "Shows a stat summary tooltip when hovering over character, companion and adversary tokens on the canvas. Players see it on an adversary only when the token's disposition is Friendly. Each player picks its size with <strong>Token Tooltip Size</strong> in the module settings list.",
       "hopeHint": "Draws a row of Hope diamonds above character tokens, following each token's own Display Bars setting. Turn this off when another module already renders Hope on tokens.",
       "stashLegend": "Party Stash"
     },
