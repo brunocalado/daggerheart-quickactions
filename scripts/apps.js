@@ -14,6 +14,7 @@
 
 import { MODULE_ID, LOOT_CONSUMABLE_SOURCE, LOOT_CONSUMABLE_TABLES, LOOT_SOURCE, CUSTOM_TABLES } from "./constants.js";
 import { buildChatCard, grantedItemData } from "./helpers.js";
+import { itemDisplay } from "./barter.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -272,6 +273,27 @@ function buildDestinationLine(destination, party) {
                    <i class="fas ${toParty ? "fa-users" : "fa-user"}"></i>
                    ${text}
                </div>`;
+}
+
+/**
+ * What both table rollers print for a drawn result. Their cards are public, so an item masked by
+ * the Unidentified module shows its mask even when the GM rolls: the result keeps its own copy of
+ * the real name and artwork.
+ * @param {foundry.documents.TableResult} result - The drawn result.
+ * @returns {Promise<{uuid: string|null, display: string, img: string|null}>} The referenced
+ *          document, if any, and the row's content.
+ */
+async function describeDrawnResult(result) {
+    // TableResult#uuid is the *result document's own* uuid — linking it opens the Table Result
+    // sheet instead of the item. The referenced document lives in `documentUuid` (V13+ schema).
+    const uuid = result.type === "document" ? result.documentUuid : null;
+    const doc = uuid ? await fromUuid(uuid) : null;
+    const mask = doc instanceof Item ? itemDisplay(doc, { asGM: false }) : null;
+    const { name, img } = mask?.unidentified ? mask : {
+        name: result.name || result.description || game.i18n.localize("DH_QUICKACTIONS.ROLLER.nothingFound"),
+        img: result.img ?? null
+    };
+    return { uuid, display: uuid ? `@UUID[${uuid}]{${name}}` : name, img };
 }
 
 /**
@@ -588,16 +610,7 @@ class LootConsumableApp extends HandlebarsApplicationMixin(ApplicationV2) {
         const candidates = byPosition.get(total) ?? [];
         const picked = (hopeAndFear && candidates.length > 1) ? candidates[1] : candidates[0];
 
-        // TableResult#uuid is the *result document's own* uuid — linking it opens the Table Result
-        // sheet instead of the item. The referenced document lives in `documentUuid` (V13+ schema).
-        const result = picked?.result ?? null;
-        return {
-            formula,
-            total,
-            result,
-            table: picked?.table ?? null,
-            referencedUuid: result?.type === "document" ? result.documentUuid : null
-        };
+        return { formula, total, result: picked?.result ?? null, table: picked?.table ?? null };
     }
 
     async _onRoll(event, target) {
@@ -654,14 +667,15 @@ class LootConsumableApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
             const draw = await this._resolveDraw(entry, tableSets.get(entry.type), hopeAndFearByEntry[index]);
 
-            if (draw.referencedUuid) drawnUuids.push(draw.referencedUuid);
-            const name = draw.result ? (draw.result.name || draw.result.description) : game.i18n.localize("DH_QUICKACTIONS.ROLLER.nothingFound");
-            const display = draw.referencedUuid ? `@UUID[${draw.referencedUuid}]{${name}}` : name;
+            const { uuid, display, img } = draw.result
+                ? await describeDrawnResult(draw.result)
+                : { uuid: null, display: game.i18n.localize("DH_QUICKACTIONS.ROLLER.nothingFound"), img: null };
+            if (uuid) drawnUuids.push(uuid);
             const metaData = { type: game.i18n.localize(LOOT_TYPE_LABELS[entry.type]), formula: draw.formula, total: draw.total };
             const meta = draw.table
                 ? game.i18n.localize("DH_QUICKACTIONS.LOOT.rowDrawMetaTable", { ...metaData, table: foundry.utils.escapeHTML(draw.table.name) })
                 : game.i18n.localize("DH_QUICKACTIONS.LOOT.rowDrawMeta", metaData);
-            rows.push(this._buildRow(meta, display, draw.result?.img ?? null, rows.length));
+            rows.push(this._buildRow(meta, display, img, rows.length));
         }
 
         // One batch per collection rather than a write per queue entry.
@@ -1192,14 +1206,9 @@ class CustomTablesApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 }
 
                 for (const result of results) {
-                    // TableResult#uuid is the *result document's own* uuid — linking it opens the
-                    // Table Result sheet instead of the item. The referenced document lives in
-                    // `documentUuid` (V13+ schema).
-                    const referencedUuid = result.type === "document" ? result.documentUuid : null;
-                    if (referencedUuid) drawnUuids.push(referencedUuid);
-                    const name = result.name || result.description || game.i18n.localize("DH_QUICKACTIONS.ROLLER.nothingFound");
-                    const display = referencedUuid ? `@UUID[${referencedUuid}]{${name}}` : name;
-                    rows.push(this._buildRow(meta, display, result.img ?? null, rows.length));
+                    const { uuid, display, img } = await describeDrawnResult(result);
+                    if (uuid) drawnUuids.push(uuid);
+                    rows.push(this._buildRow(meta, display, img, rows.length));
                 }
             }
         }
