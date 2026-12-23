@@ -326,8 +326,15 @@ function _hasTimekeepersPendant(actor) {
     return _hasCoreFeature(actor, "timekeepersPendant");
 }
 
-function _hasPipeweed(actor) {
-    return _hasCoreFeature(actor, "pipeweed");
+/**
+ * The actor's Pipeweed, when there is a leaf left to smoke. The system keeps a used-up consumable
+ * on the sheet at quantity 0, so owning the item is not enough.
+ * @param {Actor} actor - The actor to search.
+ * @returns {Item|null} The Pipeweed stack, or null when there is none or it is empty.
+ */
+function _findPipeweed(actor) {
+    const leaf = findSourcedItem(actor, _coreFeatureUuid("pipeweed"));
+    return leaf?.system.quantity > 0 ? leaf : null;
 }
 
 /**
@@ -719,7 +726,7 @@ async function _applyDowntimeEffects() {
             // via pipeweedBonus, since the leaf helps the whole party and had to be counted before
             // anyone resolved. All that is left here is spending the consumable.
             if (action === "core_pipeweed") {
-                const leaf = findSourcedItem(actor, _coreFeatureUuid("pipeweed"));
+                const leaf = _findPipeweed(actor);
                 const move = game.i18n.localize(MOVE_LABELS.core_pipeweed);
                 if (leaf) {
                     await _consumeOne(actor, leaf);
@@ -1696,7 +1703,7 @@ class DowntimeUIApp extends HandlebarsApplicationMixin(ApplicationV2) {
             }
             // Pipeweed is opt-in: owning the leaf offers the move, choosing it smokes one. Short
             // rest only, and free — it is the consumable that is spent, not a downtime move.
-            if (!isLong && _hasPipeweed(actor)) {
+            if (!isLong && _findPipeweed(actor)) {
                 allActions.push({ key: "core_pipeweed", label: game.i18n.localize(MOVE_LABELS.core_pipeweed), hasTarget: false, isBonusMove: true });
             }
 
@@ -1864,7 +1871,7 @@ class DowntimeUIApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 hasOasisGrant,
                 oasisGrantedSlot,
                 hasTimekeepersPendant: _hasTimekeepersPendant(actor),
-                hasPipeweed: !isLong && _hasPipeweed(actor),
+                hasPipeweed: !isLong && !!_findPipeweed(actor),
                 showFeaturesRow: hasEloquent || (hasEfficient && !isLong) || hasSoothingSpeech || hasArmorer || hasPremiumBedroll || hasSelfHealingArmor || hasCelestialTrance || hasBeastbound || (hasRecovery && !isLong) || (hasRecoveryGrant && !isLong) || (hasOasis && !isLong) || (hasOasisGrant && !isLong) || _hasTimekeepersPendant(actor),
                 domainCardStatus,
                 hp,

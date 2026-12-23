@@ -7,6 +7,7 @@
 - [Fixed] Chain Lightning's damage counts the caster's changes to damage thresholds and the target's damage multiplier. With Apply Damage off, the reported Hit Points also count the target's severity reduction and immunity.
 - [Fixed] Level Up stops at the highest level the system allows, instead of going on to 11.
 - [Fixed] Barter leaves out items whose quantity is 0, and no longer adds an extra copy when the other side holds an empty stack of the same item.
+- [Fixed] The Downtime window offers Smoke Pipeweed only while there is a leaf left.
 - [Added] The adversary tooltip lists evolution features on their own and dims the features an evolution keeps out of play.
 - [Added] The adversary tooltip shows the pools shared by adversaries with the same tag, while a feature in the scene uses them.
 
