@@ -192,7 +192,8 @@
     "TOOLTIP": {
       "actions": "Actions:",
       "reactions": "Reactions:",
-      "passives": "Passives:"
+      "passives": "Passives:",
+      "evolutions": "Evolution:"
     },
     "CINEMATIC": {
       "noTrait": "Duality Roll (no trait)",

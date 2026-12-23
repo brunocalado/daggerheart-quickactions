@@ -41,7 +41,7 @@
     <div class="dh-qa-tt-divider"></div>
     <div class="dh-qa-tt-features">
         <span class="dh-qa-tt-features-label">{{localize "DH_QUICKACTIONS.TOOLTIP.actions"}}</span>
-        <span class="dh-qa-tt-features-list">{{#each actions}}{{#if @index}}, {{/if}}{{this}}{{/each}}</span>
+        <span class="dh-qa-tt-features-list">{{#each actions}}{{#if @index}}, {{/if}}<span{{#if inactive}} class="dh-qa-tt-feature--inactive"{{/if}}>{{name}}</span>{{/each}}</span>
     </div>
     {{/if}}
 
@@ -49,7 +49,7 @@
     <div class="dh-qa-tt-divider"></div>
     <div class="dh-qa-tt-features">
         <span class="dh-qa-tt-features-label">{{localize "DH_QUICKACTIONS.TOOLTIP.reactions"}}</span>
-        <span class="dh-qa-tt-features-list">{{#each reactions}}{{#if @index}}, {{/if}}{{this}}{{/each}}</span>
+        <span class="dh-qa-tt-features-list">{{#each reactions}}{{#if @index}}, {{/if}}<span{{#if inactive}} class="dh-qa-tt-feature--inactive"{{/if}}>{{name}}</span>{{/each}}</span>
     </div>
     {{/if}}
 
@@ -57,7 +57,15 @@
     <div class="dh-qa-tt-divider"></div>
     <div class="dh-qa-tt-features">
         <span class="dh-qa-tt-features-label">{{localize "DH_QUICKACTIONS.TOOLTIP.passives"}}</span>
-        <span class="dh-qa-tt-features-list">{{#each passives}}{{#if @index}}, {{/if}}{{this}}{{/each}}</span>
+        <span class="dh-qa-tt-features-list">{{#each passives}}{{#if @index}}, {{/if}}<span{{#if inactive}} class="dh-qa-tt-feature--inactive"{{/if}}>{{name}}</span>{{/each}}</span>
+    </div>
+    {{/if}}
+
+    {{#if hasEvolutions}}
+    <div class="dh-qa-tt-divider"></div>
+    <div class="dh-qa-tt-features">
+        <span class="dh-qa-tt-features-label">{{localize "DH_QUICKACTIONS.TOOLTIP.evolutions"}}</span>
+        <span class="dh-qa-tt-features-list">{{#each evolutions}}{{#if @index}}, {{/if}}<span{{#if inactive}} class="dh-qa-tt-feature--inactive"{{/if}}>{{name}}</span>{{/each}}</span>
     </div>
     {{/if}}
 

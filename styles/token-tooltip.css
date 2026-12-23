@@ -177,6 +177,10 @@
     .dh-qa-tt-features-list {
         color: #ffffff;
     }
+
+    .dh-qa-tt-feature--inactive {
+        opacity: 0.5;
+    }
 }
 
 /* ---- Token Tooltip Size Variants ---- */

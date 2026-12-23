@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Quick Actions
+ * Copyright (c) 2026 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 /**
  * Token Tooltip
  * Shows a stat summary when hovering over character tokens on the canvas.
@@ -189,12 +197,12 @@ function _buildAdversaryData(token) {
     const actions = [];
     const reactions = [];
     const passives = [];
+    const evolutions = [];
+    const byForm = { reaction: reactions, passive: passives, evolution: evolutions };
     for (const item of actor.items) {
         if (item.type !== "feature") continue;
-        const form = item.system?.featureForm;
-        if (form === "reaction") reactions.push(item.name);
-        else if (form === "passive") passives.push(item.name);
-        else actions.push(item.name);
+        // `inactive` is set by the system while an evolution keeps the feature out of play.
+        (byForm[item.system.featureForm] ?? actions).push({ name: item.name, inactive: item.system.inactive });
     }
 
     return {
@@ -215,9 +223,11 @@ function _buildAdversaryData(token) {
         actions,
         reactions,
         passives,
-        hasActions:   actions.length > 0,
-        hasReactions: reactions.length > 0,
-        hasPassives:  passives.length > 0
+        evolutions,
+        hasActions:    actions.length > 0,
+        hasReactions:  reactions.length > 0,
+        hasPassives:   passives.length > 0,
+        hasEvolutions: evolutions.length > 0
     };
 }
 
