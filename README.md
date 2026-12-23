@@ -82,7 +82,7 @@ With Daggerheart Distances active, Close range is measured the way its rings sho
 
 ### Optional integrations
 
-If the [Light Sources](https://github.com/brunocalado/light-sources) module is installed and active, every item that gives light in this module's Items compendium is registered with it automatically: Candle, Torch, Hooded Lantern, Bullseye Lantern, Storm Lantern, Oil Lamp, Candelabra, Miner's Helmet, Tactical Flashlight, Smartphone, Matches, Glowstick, and Emergency Flare. So are five items from the Daggerheart system's own compendiums: Alistair's Torch from the Core Set, and Mandragorian Torch, Warding Candle, Glowmoss Mushroom, and Sunlight Orb from *Hope & Fear*. Equip one from the Token HUD and it lights up, with no manual configuration.
+If the [Light Sources](https://github.com/brunocalado/light-sources) module (0.10.5 or later) is installed and active, every item that gives light in this module's Items compendium is registered with it automatically: Candle, Torch, Hooded Lantern, Bullseye Lantern, Storm Lantern, Oil Lamp, Candelabra, Miner's Helmet, Tactical Flashlight, Smartphone, Matches, Glowstick, and Emergency Flare. So are five items from the Daggerheart system's own compendiums: Alistair's Torch from the Core Set, and Mandragorian Torch, Warding Candle, Glowmoss Mushroom, and Sunlight Orb from *Hope & Fear*. Equip one from the Token HUD and it lights up, with no manual configuration.
 
 ## Settings
 
@@ -92,8 +92,9 @@ Most of the module works out of the box. A few things can be tuned in **Configur
 - **Token Tooltip Size** sets the size of the token hover tooltip for you, from Small to Massive.
 - **Interface Settings** (GM) is one window with the world-wide interface changes this module makes:
   - **Daggerheart Menu Enhancements** is a single switch that turns off all of this module's changes to the system's sidebar menu: the purple skull tab icon, the search bar, the alphabetical order, the sections that collapse, and the two-column button grid. The module's own Quick Actions section stays in the menu either way; only its layout falls back to the system default. It takes effect immediately, on every client.
-  - **Token Hover Tooltip** turns the stat tooltip on character tokens on or off, on by default.
+  - **Token Hover Tooltip** turns the stat tooltip on tokens on or off, on by default. It shows for characters, companions and adversaries. Players see it on an adversary only when the token's disposition is Friendly.
   - **Token Hope Bar** draws the Hope diamonds above character tokens, on by default. Turn it off if another module already shows Hope on your tokens, such as Bar Brawl. It applies immediately, on every client.
+  - **Party Stash Chat Log** posts a chat card when items or currency are dragged between a character and a party sheet, listing what each side gave, on by default. Drops made close together share one card.
 - **Scan Labels Configuration** enables the Scan macro for players and changes the labels and descriptions it shows.
 - **Falling Damage Configuration** changes the dice formula for each fall height tier, with a reset to the official defaults.
 - **Loot & Consumables Configuration** (GM) is one window for everything `QuickActions.LootConsumable()` rolls. **Table Source** picks which Daggerheart roll tables loot and consumables come from: *Core Set only*, *Hope & Fear only*, or *Core Set + Hope & Fear* (default). With both enabled the two books share one rarity scale instead of being chained end to end, so a `1d12` sees 24 common items instead of 12, and a visible coin flip then decides which book the entry comes from (tails Core Set, heads Hope & Fear). **Coin Tier Ranges** sets the minimum and maximum coins rolled for each tier.
