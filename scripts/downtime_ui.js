@@ -474,6 +474,27 @@ async function _applyDowntimeEffects() {
     // Per-actor effects
     const resultsByActor = new Map();
 
+    // Effects that last until a rest end before the moves are resolved, the order the system's own
+    // Downtime window follows. Its helper isn't exposed on game.system.api, so the rule is ported.
+    if (game.system.settings.automation.autoExpireActiveEffects) {
+        const { act, shortRest, longRest } = CONFIG.DH.EFFECTS.activeEffectDurations;
+        const ending = new Set([act.id, shortRest.id]);
+        if (isLong) ending.add(longRest.id);
+        for (const { actor } of includedActors) {
+            // Effects that sit on an item belong to the item and can't be deleted from the actor.
+            const effects = actor.effects.filter(e =>
+                !e.disabled && !e.isSuppressed && ending.has(e.system?.duration?.type));
+            if (!effects.length) continue;
+            const names = game.i18n.getListFormatter({ style: "short", type: "unit" })
+                .format(effects.map(e => foundry.utils.escapeHTML(e.name)));
+            await actor.deleteEmbeddedDocuments("ActiveEffect", effects.map(e => e.id));
+            resultsByActor.set(actor.id, {
+                name: actor.name,
+                events: [game.i18n.localize("DH_QUICKACTIONS.DOWNTIME.summary.effectsEnded", { names })]
+            });
+        }
+    }
+
     for (const { actor, actorState } of includedActors) {
         if (!resultsByActor.has(actor.id)) resultsByActor.set(actor.id, { name: actor.name, events: [] });
         const actorEvents = resultsByActor.get(actor.id).events;

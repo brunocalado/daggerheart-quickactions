@@ -475,7 +475,8 @@
         "selfHealing": "Self-Healing (Automatically clear 1 Armor Slot)",
         "armorer": "Armorer ({name} cleared 1 Armor Slot)",
         "recovery": "Recovery (Spent 1 Hope — {name} upgraded a move)",
-        "refreshed": "Refreshed: {names}"
+        "refreshed": "Refreshed: {names}",
+        "effectsEnded": "Effects ended: {names}"
       },
       "notify": {
         "noActors": "No actors selected for downtime.",

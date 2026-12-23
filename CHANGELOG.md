@@ -1,6 +1,7 @@
 # Unreleased
 
 - [Fixed] A rest in the Downtime window refills features whose maximum is a formula, such as Sparing Touch and Inspirational Words, instead of emptying them.
+- [Fixed] A rest in the Downtime window ends the effects that last until a short or long rest, and the card lists them. It follows the system's setting that expires effects automatically.
 
 # 0.8.1
 
