@@ -7,33 +7,44 @@
     "attribution": {
       "source": "Downtime UI",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": false
     },
     "description": "<p>An arcane rune (+2 to a Spellcast Roll)</p><p></p>",
     "quantity": 1,
     "actions": {},
     "consumeOnUse": true,
-    "destroyOnEmpty": true
+    "gmNotes": ""
   },
   "effects": [
     {
       "name": "Arcane Rune",
       "type": "base",
       "system": {
-        "rangeDependence": {
-          "enabled": false,
-          "type": "withinRange",
-          "target": "hostile",
-          "range": "melee"
-        },
+        "rangeDependence": null,
         "changes": [
           {
-            "key": "system.bonuses.roll.spellcast.bonus",
+            "key": "system.bonuses.roll.bonus",
             "value": "+2",
             "priority": null,
-            "type": "add"
+            "type": "add",
+            "phase": "initial"
           }
-        ]
+        ],
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "spellcast"
+            ],
+            "traits": []
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "stacking": null,
+        "targetDispositions": []
       },
       "_id": "gf1xRR8CW84VngW6",
       "img": "icons/equipment/neck/pendant-runed-hagalz-blue.webp",
@@ -57,7 +68,7 @@
         "exportSource": null,
         "coreVersion": "14.363",
         "systemId": "daggerheart",
-        "systemVersion": "1.7.1",
+        "systemVersion": "2.14.1",
         "lastModifiedBy": null,
         "createdTime": null,
         "modifiedTime": null
@@ -80,7 +91,7 @@
     "exportSource": null,
     "coreVersion": "14.363",
     "systemId": "daggerheart",
-    "systemVersion": "1.9.3",
+    "systemVersion": "2.14.1",
     "createdTime": 1771527749774,
     "modifiedTime": 1773751572901,
     "lastModifiedBy": "1XySCPpaFX8RnFhs"

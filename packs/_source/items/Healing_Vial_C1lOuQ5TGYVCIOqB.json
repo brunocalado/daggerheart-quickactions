@@ -7,7 +7,8 @@
     "attribution": {
       "source": "Downtime UI",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": false
     },
     "description": "<p>A healing vial (Clear 2 Hit Points)</p><p></p>",
     "quantity": 1,
@@ -31,7 +32,8 @@
             "value": 1,
             "itemId": "C1lOuQ5TGYVCIOqB",
             "step": null,
-            "consumeOnSuccess": false
+            "consumeOnSuccess": false,
+            "isTag": false
           }
         ],
         "uses": {
@@ -41,8 +43,9 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": [
-            {
+          "main": null,
+          "resources": {
+            "hitPoints": {
               "value": {
                 "custom": {
                   "enabled": true,
@@ -56,21 +59,11 @@
               "applyTo": "hitPoints",
               "base": false,
               "resultBased": false,
-              "valueAlt": {
-                "multiplier": "prof",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "type": []
+              "valueAlt": null,
+              "itemId": null,
+              "fullRestore": false
             }
-          ],
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",
@@ -93,11 +86,12 @@
           "useDefault": false
         },
         "name": "Clear 2 HP",
-        "range": ""
+        "range": "",
+        "areas": []
       }
     },
     "consumeOnUse": true,
-    "destroyOnEmpty": true
+    "gmNotes": ""
   },
   "effects": [],
   "sort": 0,
@@ -112,7 +106,7 @@
     "exportSource": null,
     "coreVersion": "13.351",
     "systemId": "daggerheart",
-    "systemVersion": "1.9.3",
+    "systemVersion": "2.14.1",
     "createdTime": 1771527749774,
     "modifiedTime": 1773751586800,
     "lastModifiedBy": "1XySCPpaFX8RnFhs"

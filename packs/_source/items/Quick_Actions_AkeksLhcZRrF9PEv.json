@@ -3,7 +3,9 @@
   "type": "feature",
   "img": "icons/magic/movement/chevrons-down-yellow.webp",
   "system": {
-    "attribution": {},
+    "attribution": {
+      "srd": false
+    },
     "description": "<p>Execute the macro on this item to easily access common functions.</p>",
     "resource": null,
     "actions": {
@@ -27,12 +29,17 @@
         },
         "macro": "Compendium.daggerheart-quickactions.macros.Macro.jo5JYUntssedoYuE",
         "name": "Click Here!",
-        "range": ""
+        "range": "",
+        "triggers": [],
+        "areas": []
       }
     },
-    "originItemType": null,
-    "multiclassOrigin": false,
-    "featureForm": "passive"
+    "featureForm": "passive",
+    "gmNotes": "",
+    "granter": null,
+    "actorResources": [],
+    "pools": [],
+    "variables": []
   },
   "effects": [],
   "folder": null,
@@ -47,7 +54,7 @@
     "exportSource": null,
     "coreVersion": "13.351",
     "systemId": "daggerheart",
-    "systemVersion": "1.9.3",
+    "systemVersion": "2.14.1",
     "createdTime": 1767887424472,
     "modifiedTime": 1773751662627,
     "lastModifiedBy": "1XySCPpaFX8RnFhs"

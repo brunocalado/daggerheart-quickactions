@@ -8,7 +8,8 @@
     "attribution": {
       "source": "Downtime UI",
       "page": null,
-      "artist": ""
+      "artist": "",
+      "srd": false
     },
     "description": "<p>A unique food (Clear 2 Stress)</p><p></p>",
     "quantity": 1,
@@ -32,7 +33,8 @@
             "value": 1,
             "itemId": "1tnzi64VuC8kTQKn",
             "step": null,
-            "consumeOnSuccess": false
+            "consumeOnSuccess": false,
+            "isTag": false
           }
         ],
         "uses": {
@@ -42,8 +44,9 @@
           "consumeOnSuccess": false
         },
         "damage": {
-          "parts": [
-            {
+          "main": null,
+          "resources": {
+            "stress": {
               "value": {
                 "custom": {
                   "enabled": true,
@@ -57,21 +60,11 @@
               "applyTo": "stress",
               "base": false,
               "resultBased": false,
-              "valueAlt": {
-                "multiplier": "prof",
-                "flatMultiplier": 1,
-                "dice": "d6",
-                "bonus": null,
-                "custom": {
-                  "enabled": false,
-                  "formula": ""
-                }
-              },
-              "type": []
+              "valueAlt": null,
+              "itemId": null,
+              "fullRestore": false
             }
-          ],
-          "includeBase": false,
-          "direct": false
+          }
         },
         "target": {
           "type": "any",
@@ -94,11 +87,12 @@
           "useDefault": false
         },
         "name": "Clear 2 Stress",
-        "range": ""
+        "range": "",
+        "areas": []
       }
     },
     "consumeOnUse": true,
-    "destroyOnEmpty": true
+    "gmNotes": ""
   },
   "effects": [],
   "sort": 0,
@@ -113,7 +107,7 @@
     "exportSource": null,
     "coreVersion": "13.351",
     "systemId": "daggerheart",
-    "systemVersion": "1.9.3",
+    "systemVersion": "2.14.1",
     "createdTime": 1771527749774,
     "modifiedTime": 1773751598077,
     "lastModifiedBy": "1XySCPpaFX8RnFhs"
