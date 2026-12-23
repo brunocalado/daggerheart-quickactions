@@ -900,6 +900,20 @@ class HopeSpenderApp extends ApplicationV2 {
 // TemplateCreatorApp has been moved to scripts/template-creator.js
 // 12. LEVEL UP APP
 // ==================================================================
+
+/**
+ * Raises a character's pending level by one. The system's own method does the write because it
+ * stops at the highest level its tiers define, and warns the GM when it does.
+ * @param {foundry.documents.Actor} actor - The character to raise.
+ * @returns {Promise<number|null>} The new pending level, or null when it could not go up.
+ */
+async function raiseLevel(actor) {
+    const before = actor.system.levelData?.level.changed;
+    await actor.updateLevel(before + 1);
+    const after = actor.system.levelData?.level.changed;
+    return after > before ? after : null;
+}
+
 class LevelUpApp extends HandlebarsApplicationMixin(ApplicationV2) {
     static _instance = null;
 
@@ -946,10 +960,7 @@ class LevelUpApp extends HandlebarsApplicationMixin(ApplicationV2) {
             if (user.isGM) continue;
             const actor = user.character;
             if (!actor) continue;
-            const currentLevel = actor.system?.levelData?.level?.current ?? 1;
-            const changedLevel = actor.system?.levelData?.level?.changed ?? currentLevel;
-            await actor.update({ "system.levelData.level.changed": changedLevel + 1 });
-            actors.push(actor.name);
+            if (await raiseLevel(actor)) actors.push(actor.name);
         }
         if (actors.length) {
             ui.notifications.info(game.i18n.localize("DH_QUICKACTIONS.LEVEL_UP.notify.leveledAll", {
@@ -966,12 +977,8 @@ class LevelUpApp extends HandlebarsApplicationMixin(ApplicationV2) {
             ui.notifications.error(game.i18n.localize("DH_QUICKACTIONS.LEVEL_UP.notify.actorNotFound"));
             return;
         }
-        const currentLevel = actor.system?.levelData?.level?.current ?? 1;
-        const changedLevel = actor.system?.levelData?.level?.changed ?? currentLevel;
-        const newChanged = changedLevel + 1;
-
-        await actor.update({ "system.levelData.level.changed": newChanged });
-        ui.notifications.info(game.i18n.localize("DH_QUICKACTIONS.LEVEL_UP.notify.leveledOne", { name: actor.name, level: newChanged }));
+        const level = await raiseLevel(actor);
+        if (level) ui.notifications.info(game.i18n.localize("DH_QUICKACTIONS.LEVEL_UP.notify.leveledOne", { name: actor.name, level }));
         this.render();
     }
 
