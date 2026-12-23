@@ -1,3 +1,7 @@
+# Unreleased
+
+- [Fixed] A rest in the Downtime window refills features whose maximum is a formula, such as Sparing Touch and Inspirational Words, instead of emptying them.
+
 # 0.8.1
 
 - [Changed] Verified with Daggerheart 2.13.2.

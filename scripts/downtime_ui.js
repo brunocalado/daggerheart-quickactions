@@ -409,7 +409,7 @@ function _getRefreshableFeatures(actor, restType, forceEffectiveLong = false) {
 
         // Check system.resource for item-level resource
         const res = item.system?.resource;
-        if (res?.type === "simple" && res.recovery) {
+        if (res?.type && res.recovery) {
             const matches = res.recovery === "shortRest" || (res.recovery === "longRest" && isLong);
             if (matches) {
                 results.push({ type: "resource", itemName: item.name, item, resource: res });
@@ -860,7 +860,10 @@ async function _applyDowntimeEffects() {
                 record.changed = true;
             } else if (entry.type === "resource") {
                 const res = entry.resource;
-                const resetValue = res.progression === "increasing" ? 0 : parseInt(res.max) || 0;
+                // The maximum is a formula, such as "@system.traits.presence.value", and not always a number.
+                const { Roll } = foundry.dice;
+                const resetValue = res.progression === "increasing" || !res.max ? 0
+                    : new Roll(Roll.replaceFormulaData(res.max, actor.getRollData())).evaluateSync().total;
                 if (res.value === resetValue) continue;
                 record.updateData["system.resource.value"] = resetValue;
                 record.changed = true;
