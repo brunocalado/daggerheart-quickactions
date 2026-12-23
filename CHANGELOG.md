@@ -4,6 +4,7 @@
 - [Fixed] A rest in the Downtime window ends the effects that last until a short or long rest, and the card lists them. It follows the system's setting that expires effects automatically.
 - [Fixed] Fear gained in a rest stops at the maximum set in the system's Homebrew settings, instead of always at 12.
 - [Fixed] Adversaries add their bonuses and advantage to Chain Lightning's reaction rolls again. This broke with Daggerheart 2.14.
+- [Fixed] Chain Lightning's damage counts the caster's changes to damage thresholds and the target's damage multiplier. With Apply Damage off, the reported Hit Points also count the target's severity reduction and immunity.
 
 # 0.8.1
 

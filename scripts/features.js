@@ -368,6 +368,10 @@ async function resolveChainLightning({ caster, spellcast, critical, damageFormul
     let damageRoll = null;
     // Every roll made, shown together as one Dice So Nice throw at the end.
     const rolls = [];
+    // The card's own damage action, so the system applies the caster's damage rules. Null when the
+    // caster doesn't have the card: the damage then follows the target's rules alone.
+    const action = findSourcedItem(caster.actor, CHAIN_LIGHTNING_UUID)
+        ?.system.actions.find(a => a.type === "damage") ?? null;
 
     // Each target remembers the token the lightning jumped from, for the animation.
     const jumpedFrom = new Map();
@@ -431,7 +435,7 @@ async function resolveChainLightning({ caster, spellcast, critical, damageFormul
                 damageRoll = await new Roll(damageFormula).evaluate();
                 rolls.push(damageRoll);
             }
-            Object.assign(result, await damageAdversary(actor, damageRoll.total, applyDamage));
+            Object.assign(result, await damageAdversary(actor, damageRoll.total, applyDamage, action));
             if (result.hitPoints > 0) damaged.push(token);
             bolt.burns = result.hitPoints > 0;
         }
@@ -577,27 +581,44 @@ async function showDice(rolls) {
  * Magic damage to an adversary. takeDamage applies resistance, immunity,
  * damage reduction and the thresholds the same way the system's damage
  * button does. Without applying, the HP the damage would mark is computed.
+ * @param {Actor} actor
+ * @param {number} total
+ * @param {boolean} apply
+ * @param {object|null} action - The caster's damage action, which carries the caster's damage rules.
  * @returns {Promise<{hitPoints: number, updates: object[]}>} Hit Points marked
  *   (or that would be marked), and the resource updates made, for undo.
  */
-async function damageAdversary(actor, total, apply) {
+async function damageAdversary(actor, total, apply, action) {
     const damageTypes = ["magical"];
+    // The system applies this multiplier before it calls takeDamage, never inside it.
+    const { damageTakenMultiplier } = actor.getDamageTotalModifications(damageTypes, { action });
+    if (damageTakenMultiplier) total = Math.ceil(total * damageTakenMultiplier);
+
     if (!apply) {
-        // The system's own threshold rule, ported: its helper isn't exposed on game.system.api.
+        // takeDamage's own rule for adversaries, ported: it can't be asked without marking HP.
         const damage = actor.calculateDamage(total, damageTypes);
+        if (damage <= 0) return { hitPoints: 0, updates: [] };
         const { major, severe } = actor.system.damageThresholds;
-        const massive = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.variantRules).massiveDamage.enabled;
-        const hitPoints = damage <= 0 ? 0
-            : massive && damage >= severe * 2 ? 4
-            : severe && damage >= severe ? 3
-            : major && damage >= major ? 2 : 1;
-        return { hitPoints, updates: [] };
+        const modifiers = action?.actor.getActionClone(action, { role: "origin" })
+            .system.rules?.attack?.damage?.modifyDamageThresholds;
+        const majorAt = major + (modifiers?.major ?? 0);
+        const severeAt = severe + (modifiers?.severe ?? 0);
+        // Massive damage reads the unmodified threshold, as in the system.
+        const massive = game.system.settings.variantRules.massiveDamage.enabled;
+        const marked = massive && damage >= severe * 2 ? 4
+            : severeAt && damage >= severeAt ? 3
+            : majorAt && damage >= majorAt ? 2 : 1;
+        const { reduceSeverity, thresholdImmunities } = actor.getActionClone(action, { role: "target" })
+            .system.rules.damageReduction;
+        const reduced = Math.max(marked - reduceSeverity, 0);
+        const severity = ["none", "minor", "major", "severe", "massive"][reduced];
+        return { hitPoints: thresholdImmunities[severity] ? reduced - 1 : reduced, updates: [] };
     }
 
     const { value: hpBefore, max: hpMax } = actor.system.resources.hitPoints;
     // The updates carry a Set of damage types, which a flag can't store and
     // modifyResource doesn't need to revert them.
-    const updates = (await actor.takeDamage({ main: { total, damageTypes } }) ?? [])
+    const updates = (await actor.takeDamage({ main: { total, damageTypes } }, { actionUuid: action?.uuid ?? null }) ?? [])
         .map(({ damageTypes, ...update }) => update);
     const hitPoints = updates.find(u => u.key === "hitPoints");
     const marked = Math.abs(hitPoints?.value ?? 0);
