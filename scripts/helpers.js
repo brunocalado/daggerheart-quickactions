@@ -32,6 +32,18 @@ export function findSourcedItem(actor, sourceUuid) {
 }
 
 /**
+ * Creation data for the copy of an item this module puts on an actor, the same a drop from the
+ * compendium produces. A plain `toObject()` leaves `_stats.compendiumSource` empty, and that origin
+ * is what still identifies the copy once it is renamed or its compendium is translated: to
+ * {@link findSourcedItem}, to the stacks Barter merges, and to Light Sources.
+ * @param {Item} item - The item being granted, from a compendium or from the world.
+ * @returns {object}
+ */
+export function grantedItemData(item) {
+    return item.inCompendium ? game.items.fromCompendium(item, { clearFolder: true }) : item.toObject();
+}
+
+/**
  * Builds the standard chat card HTML wrapper used throughout the module.
  * Provides a consistent header and dark card body.
  *

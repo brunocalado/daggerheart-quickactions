@@ -13,7 +13,7 @@
  */
 
 import { MODULE_ID, LOOT_CONSUMABLE_SOURCE, LOOT_CONSUMABLE_TABLES, LOOT_SOURCE, CUSTOM_TABLES } from "./constants.js";
-import { buildChatCard } from "./helpers.js";
+import { buildChatCard, grantedItemData } from "./helpers.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -676,7 +676,7 @@ class LootConsumableApp extends HandlebarsApplicationMixin(ApplicationV2) {
                         if (!resolved.has(uuid)) resolved.set(uuid, await fromUuid(uuid));
                         const doc = resolved.get(uuid);
                         // Guard: only embed if the resolved document is actually an Item.
-                        if (doc instanceof Item) sources.push(doc.toObject());
+                        if (doc instanceof Item) sources.push(grantedItemData(doc));
                     }
                     if (sources.length) await destination.createEmbeddedDocuments("Item", sources);
                 } catch (err) {
@@ -1217,7 +1217,7 @@ class CustomTablesApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 for (const uuid of drawnUuids) {
                     if (!resolved.has(uuid)) resolved.set(uuid, await fromUuid(uuid));
                     const doc = resolved.get(uuid);
-                    if (doc instanceof Item) sources.push(doc.toObject());
+                    if (doc instanceof Item) sources.push(grantedItemData(doc));
                 }
                 if (sources.length) {
                     await destination.createEmbeddedDocuments("Item", sources);

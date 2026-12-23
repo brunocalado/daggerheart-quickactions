@@ -13,7 +13,7 @@
 
 import { rollD4WithDiceSoNice } from "./apps.js";
 import { MODULE_ID, DOWNTIME_DISABLED_USERS } from "./constants.js";
-import { findSourcedItem } from "./helpers.js";
+import { findSourcedItem, grantedItemData } from "./helpers.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -764,8 +764,7 @@ async function _applyDowntimeEffects() {
                         try {
                             const foragedItem = await fromUuid(resultOption.itemUuid);
                             if (foragedItem) {
-                                const itemData = foragedItem.toObject();
-                                await actor.createEmbeddedDocuments("Item", [itemData]);
+                                await actor.createEmbeddedDocuments("Item", [grantedItemData(foragedItem)]);
                             }
                         } catch (err) {
                             console.error(`daggerheart-quickactions | Failed to grant foraged item ${resultOption.itemUuid}:`, err);
@@ -791,8 +790,7 @@ async function _applyDowntimeEffects() {
                     try {
                         const craftItem = await fromUuid(entry.craftUuid);
                         if (craftItem) {
-                            const itemData = craftItem.toObject();
-                            await actor.createEmbeddedDocuments("Item", [itemData]);
+                            await actor.createEmbeddedDocuments("Item", [grantedItemData(craftItem)]);
                             // The item's highlight is markup, so it wraps the escaped name here
                             // and stays out of en.json.
                             const craftedItem = `<strong style="color:#C9A060;">${foundry.utils.escapeHTML(craftItem.name)}</strong>`;
