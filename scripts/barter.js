@@ -184,6 +184,16 @@ export function itemDisplay(item, { asGM = game.user.isGM } = {}) {
 }
 
 /**
+ * How many copies of an item its document holds. The system keeps a used-up consumable on the
+ * sheet at quantity 0, so an empty stack is nothing to trade and adds nothing to what arrives.
+ * @param {foundry.documents.Item|undefined} item - The item to count.
+ * @returns {number} The stack size, 0 when the item is gone.
+ */
+function stackSize(item) {
+    return item?.system.quantity ?? 0;
+}
+
+/**
  * Tests whether a character is listed on a party sheet. `system.partyMembers` is a
  * `ForeignDocumentUUIDArrayField`, so entries arrive as resolved Actor documents at runtime but
  * as `"Actor.<id>"` strings in raw source data — both shapes are accepted here, and members whose
@@ -427,8 +437,8 @@ class BarterApp extends HandlebarsApplicationMixin(ApplicationV2) {
         const offered = new Map(this._sideState(side).items.map(entry => [entry.id, entry.quantity]));
 
         return BARTER_ITEM_TYPES.map(type => {
-            const items = (actor.itemTypes[type] ?? []).map(item => {
-                const owned = Math.max(1, item.system?.quantity ?? 1);
+            const items = (actor.itemTypes[type] ?? []).filter(item => stackSize(item) > 0).map(item => {
+                const owned = stackSize(item);
                 const quantity = offered.get(item.id) ?? 0;
                 const display = itemDisplay(item);
                 return {
@@ -724,8 +734,8 @@ class BarterApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
             const kept = state.items.filter(entry => {
                 const item = actor?.items.get(entry.id);
-                if (!item) return false;
-                const owned = Math.max(1, item.system?.quantity ?? 1);
+                const owned = stackSize(item);
+                if (!owned) return false;
                 if (entry.quantity > owned) {
                     entry.quantity = owned;
                     changed = true;
@@ -850,7 +860,7 @@ class BarterApp extends HandlebarsApplicationMixin(ApplicationV2) {
         const entry = this._sideState(side).items.find(e => e.id === itemId);
         if (!actor || !entry) return;
 
-        const owned = Math.max(1, actor.items.get(itemId)?.system?.quantity ?? 1);
+        const owned = stackSize(actor.items.get(itemId));
         const next = Math.clamp(entry.quantity + Number(target.dataset.delta), 1, owned);
         if (next === entry.quantity) return;
 
@@ -1198,7 +1208,7 @@ function ledgerEntry(ledger, actor, item) {
     const key = `${actor.id}.${item.id}`;
     let entry = ledger.get(key);
     if (!entry) {
-        const original = Math.max(1, item.system?.quantity ?? 1);
+        const original = stackSize(item);
         entry = { actor, item, original, quantity: original };
         ledger.set(key, entry);
     }
