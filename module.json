@@ -34,7 +34,7 @@
         "title": "Light Sources",
         "manifest": "https://raw.githubusercontent.com/brunocalado/light-sources/refs/heads/main/module.json",
         "compatibility": {
-          "minimum": "0.5.0"
+          "minimum": "0.10.5"
         }
       }
     ]

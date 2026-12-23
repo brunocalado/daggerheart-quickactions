@@ -13,7 +13,7 @@ const LIGHT_SOURCES_MODULE_ID = "light-sources";
 
 /**
  * Light source definitions for every light-bearing item in this module's Items compendium.
- * Matches the Entry Schema of the Light Sources module's `registerSources` API (0.5.0+).
+ * Matches the Entry Schema of the Light Sources module's `registerSources` API.
  *
  * Every pattern carries an `id`: a stable key, unique within its entry, never shown and never
  * translated. Lit lights, lights on the ground, the GM's edits and `activate(..., { pattern })`
@@ -27,7 +27,8 @@ const LIGHT_SOURCES_MODULE_ID = "light-sources";
  * lighting spends one copy that becomes the flame. Durable fuel-burning equipment (lanterns,
  * Oil Lamp, Candelabra, Miner's Helmet) is `"none"`, so lighting spends nothing and the light
  * burns on the item, since its actual fuel (e.g. oil flasks) is tracked as a separate item
- * outside this compendium — and Light Sources has no mode that spends fuel from another item.
+ * outside this compendium. Light Sources can burn a separate fuel item, but `registerSources`
+ * refuses that mode: which item is the fuel is the GM's choice, made in its light editor.
  * None of these is a single object with uses, so none is `"charge"`.
  *
  * Duration values are converted to minutes from the "Duration:" line in each item's
@@ -320,9 +321,10 @@ async function waitForLightSourcesApi(retries = 20, delayMs = 250) {
 /**
  * Registers this module's light-bearing compendium items with the Light Sources module's
  * public API, if that module is installed and active. Safe no-op otherwise.
- * Called from the `ready` hook in main.js on every client, GM or not: since Light Sources 0.4.0
- * registered sources live in memory on each client rather than in the world, so a client that
- * skips this call has none of these sources for that session.
+ * Called from the `ready` hook in main.js on every client, GM or not: registered sources live in
+ * memory on each client rather than in the world, so a client that skips this call has none of
+ * these sources for that session. The item and actor types need no call of their own: Light
+ * Sources ships them, and the quantity path, as its preset for the Daggerheart system.
  * @returns {Promise<void>}
  */
 export async function registerLightSources() {
@@ -334,12 +336,6 @@ export async function registerLightSources() {
         console.warn("Daggerheart Quick Actions | Light Sources is active but its API never became available");
         return;
     }
-
-    // Seeds Item/Actor Types so freeForAll sources (if any are ever added above) work without
-    // the GM having to open the Light Sources module's Compatibility window by hand. A no-op on
-    // fields the GM has already configured — see registerCompatibility's contract in the Light
-    // Sources module's docs/register-sources-api.md.
-    await api.registerCompatibility?.({ itemTypes: ["loot", "consumable"], actorTypes: ["character"] });
 
     // Registration is per client and runs after translations load, so each client's Token HUD
     // shows the pattern names in its own language.
