@@ -455,7 +455,7 @@ async function _applyDowntimeEffects() {
         calculationText = game.i18n.localize("DH_QUICKACTIONS.REST.calcLong", { roll: fearRoll, pcs: includedActors.length });
     }
     const currentFear = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear);
-    const newFear = Math.min(currentFear + addedFear, 12);
+    const newFear = Math.min(currentFear + addedFear, game.system.settings.homebrew.maxFear);
     await game.settings.set(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear, newFear);
 
     // Prepare bonus calculation
